@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stray Kids — Pink STAY &amp; SKZOO Edition (Non Officiel)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-black: #08050b;
+      --bg-alt: #110916;
+      --bg-card: #170f1e;
+      --pink-neon: #ff3b9a;
+      --pink-soft: #ff9ed2;
+      --pink-pastel: #ffd1ea;
+      --pink-glow: rgba(255, 59, 154, 0.42);
+      --skz-red: #ff2447;
+      --stay-blue: #22d3ee;
+      --text-white: #fff7fb;
+      --text-muted: #cbb9d4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(255, 158, 210, 0.1) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .container { width: 95%; max-width: 1650px; margin: 0 auto; }
+    .hidden { display: none !important; }
+
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%;
+      padding: 0.85rem 3%;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(8, 5, 11, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 158, 210, 0.18);
+      z-index: 1000;
+    }
+
+    .logo { font-family: 'Montserrat', sans-serif; font-size: 1.35rem; font-weight: 900; color: var(--pink-pastel); text-decoration: none; letter-spacing: 1px; }
+    .logo span { color: var(--pink-neon); text-shadow: 0 0 12px var(--pink-neon); }
+    .logo .blue-dot { color: var(--stay-blue); text-shadow: 0 0 10px var(--stay-blue); }
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-links { display: flex; gap: 1.6rem; }
+    .nav-links a { color: var(--pink-soft); text-decoration: none; font-weight: 600; font-size: 0.94rem; transition: color 0.3s, text-shadow 0.3s; }
+    .nav-links a:hover { color: var(--pink-neon); text-shadow: 0 0 12px var(--pink-glow); }
+
+    .fullscreen-btn {
+      padding: 0.45rem 1rem; border-radius: 50px;
+      border: 1px solid rgba(255, 158, 210, 0.45);
+      background: rgba(255, 59, 154, 0.14);
+      color: var(--pink-pastel); font-family: inherit; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: all 0.25s ease;
+    }
+    .fullscreen-btn:hover { background: var(--pink-neon); color: #ffffff; border-color: var(--pink-neon); }
+    .menu-toggle { display: none; background: none; border: none; color: var(--pink-soft); font-size: 1.8rem; cursor: pointer; }
+
+    .hero {
+      position: relative; min-height: 100vh; width: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6.2rem 1.5rem 3rem; overflow: hidden;
+    }
+
+    .glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.46; z-index: 0; animation: floatGlow 8s ease-in-out infinite alternate; }
+    .glow-pink { width: 520px; height: 520px; background: var(--pink-neon); top: 6%; left: 50%; transform: translateX(-50%); }
+    .glow-red { width: 340px; height: 340px; background: var(--skz-red); bottom: 8%; left: -4%; animation-delay: 1.5s; }
+    .glow-blue { width: 360px; height: 360px; background: var(--stay-blue); bottom: 8%; right: -4%; animation-delay: 3s; }
+
+    .hero-content { position: relative; z-index: 2; max-width: 1050px; width: 100%; animation: fadeInUp 0.9s ease forwards; }
+
+    .badge-pink {
+      display: inline-block; padding: 0.42rem 1.35rem; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 2px;
+      background: rgba(255, 59, 154, 0.14); color: var(--pink-soft);
+      border: 1px solid rgba(255, 158, 210, 0.5);
+      box-shadow: 0 0 22px rgba(255, 59, 154, 0.25); margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif; font-size: clamp(3rem, 8.5vw, 6.6rem);
+      font-weight: 900; letter-spacing: 6px; line-height: 1.05;
+      background: linear-gradient(90deg, var(--pink-pastel), var(--pink-neon), #ffffff, var(--stay-blue), var(--pink-pastel));
+      background-size: 300% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 25px rgba(255, 59, 154, 0.4)); animation: gradientMove 6s linear infinite;
+    }
+
+    .hero-cursive { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.3rem, 2.8vw, 2rem); color: var(--pink-soft); margin-top: 0.25rem; margin-bottom: 1.5rem; text-shadow: 0 0 18px var(--pink-glow); }
+
+    .skzoo-stage { background: rgba(23, 15, 30, 0.65); backdrop-filter: blur(10px); border: 1px solid rgba(255, 158, 210, 0.28); border-radius: 26px; padding: 1.4rem 1rem 1.1rem; margin: 0 auto 1.8rem; box-shadow: 0 12px 40px rgba(255, 59, 154, 0.2); }
+    .skzoo-stage-title { font-size: 0.8rem; color: var(--pink-soft); letter-spacing: 1.5px; font-weight: 600; margin-bottom: 1rem; }
+    .skzoo-parade { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.7rem; align-items: end; }
+
+    .skzoo-item {
+      position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; opacity: 0;
+      animation: skzooPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, skzooDance 2.2s ease-in-out infinite;
+    }
+    .skzoo-item:nth-child(1) { animation-delay: 0.1s, 0.7s; }
+    .skzoo-item:nth-child(2) { animation-delay: 0.2s, 0.9s; }
+    .skzoo-item:nth-child(3) { animation-delay: 0.3s, 1.1s; }
+    .skzoo-item:nth-child(4) { animation-delay: 0.4s, 1.3s; }
+    .skzoo-item:nth-child(5) { animation-delay: 0.5s, 1.5s; }
+    .skzoo-item:nth-child(6) { animation-delay: 0.6s, 1.7s; }
+    .skzoo-item:nth-child(7) { animation-delay: 0.7s, 1.9s; }
+    .skzoo-item:nth-child(8) { animation-delay: 0.8s, 2.1s; }
+    .skzoo-item:hover { filter: drop-shadow(0 0 14px var(--pink-neon)); }
+    .skzoo-item.jump svg { animation: skzooJump 0.55s ease; }
+    .skzoo-item svg { width: 82px; height: 82px; transition: transform 0.25s ease; }
+    .skzoo-name { font-size: 0.72rem; font-weight: 700; color: var(--pink-pastel); margin-top: 0.25rem; }
+
+    .skzoo-bubble {
+      position: absolute; bottom: 105%; left: 50%; transform: translateX(-50%);
+      background: var(--pink-neon); color: #ffffff; font-size: 0.72rem; font-weight: 600;
+      padding: 0.35rem 0.7rem; border-radius: 12px; white-space: nowrap;
+      box-shadow: 0 5px 15px rgba(255, 59, 154, 0.5); pointer-events: none; z-index: 10; animation: fadeInUp 0.25s ease;
+    }
+
+    .hero-subtitle { font-size: 1.04rem; color: var(--pink-pastel); opacity: 0.9; max-width: 680px; margin: 0 auto 1.8rem; }
+    .hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+
+    .btn { display: inline-block; padding: 0.92rem 2rem; border-radius: 50px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; font-family: inherit; font-size: 0.98rem; transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-pink { background: linear-gradient(135deg, var(--pink-neon), var(--skz-red)); color: #ffffff; box-shadow: 0 8px 25px rgba(255, 59, 154, 0.45); }
+    .btn-outline-pink { background: rgba(255, 59, 154, 0.08); color: var(--pink-soft); border: 2px solid var(--pink-soft); }
+    .btn-outline-pink:hover { background: rgba(255, 59, 154, 0.2); }
+
+    .section { padding: 5.5rem 0; width: 100%; }
+    .section-alt { background: var(--bg-alt); border-top: 1px solid rgba(255, 158, 210, 0.12); border-bottom: 1px solid rgba(255, 158, 210, 0.12); }
+    .section-tag { text-align: center; font-size: 0.8rem; letter-spacing: 3px; color: var(--pink-neon); font-weight: 700; margin-bottom: 0.4rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 3rem); text-align: center; color: var(--pink-pastel); margin-bottom: 0.6rem; }
+    .section-title span { color: var(--pink-neon); font-style: italic; text-shadow: 0 0 18px var(--pink-glow); }
+    .section-desc { text-align: center; color: var(--text-muted); max-width: 720px; margin: 0 auto 3.2rem; }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .members-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
+    .photocard { position: relative; background: var(--bg-card); border-radius: 22px; padding: 12px; border: 1px solid rgba(255, 158, 210, 0.25); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; overflow: hidden; }
+    .photocard::after { content: ""; position: absolute; top: -50%; left: -130%; width: 60%; height: 200%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), rgba(255, 158, 210, 0.25), transparent); transform: rotate(25deg); transition: left 0.7s ease; pointer-events: none; }
+    .photocard:hover { transform: translateY(-9px); border-color: var(--pink-neon); box-shadow: 0 15px 38px rgba(255, 59, 154, 0.32); }
+    .photocard:hover::after { left: 165%; }
+    .photocard-frame { position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 15px; overflow: hidden; background: #1d0f24; }
+    .photocard-frame img, .photocard-frame svg { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .skzoo-corner-badge { position: absolute; top: 10px; left: 10px; background: rgba(8, 5, 11, 0.78); backdrop-filter: blur(8px); color: var(--pink-pastel); border: 1px solid rgba(255, 158, 210, 0.45); border-radius: 50px; padding: 0.25rem 0.7rem; font-size: 0.7rem; font-weight: 700; z-index: 3; }
+    .upload-photo-btn { position: absolute; bottom: 10px; right: 10px; background: rgba(8, 5, 11, 0.8); backdrop-filter: blur(8px); color: var(--pink-soft); border: 1px solid rgba(255, 158, 210, 0.55); border-radius: 50px; padding: 0.35rem 0.85rem; font-size: 0.72rem; font-family: inherit; font-weight: 600; cursor: pointer; transition: background 0.25s, transform 0.25s; z-index: 3; }
+    .upload-photo-btn:hover { background: var(--pink-neon); color: #ffffff; transform: scale(1.05); }
+    .photocard-info { padding: 1rem 0.45rem 0.4rem; }
+    .card-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
+    .photocard-info h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--pink-soft); text-shadow: 0 0 12px rgba(255, 59, 154, 0.25); }
+    .unit-pill { font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 50px; background: rgba(255, 59, 154, 0.16); color: var(--pink-neon); border: 1px solid rgba(255, 59, 154, 0.35); }
+    .member-role { font-size: 0.82rem; font-weight: 600; color: var(--stay-blue); margin-bottom: 0.55rem; }
+    .member-bio { font-size: 0.88rem; color: var(--pink-pastel); opacity: 0.85; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(5, 2, 8, 0.82); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 2000; }
+    .modal-card { width: 100%; max-width: 460px; background: var(--bg-card); border: 1px solid rgba(255, 158, 210, 0.4); border-radius: 22px; padding: 1.8rem; box-shadow: 0 20px 60px rgba(255, 59, 154, 0.25); position: relative; }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; color: var(--pink-soft); font-size: 1.3rem; cursor: pointer; }
+    .modal-card h3 { font-family: 'Playfair Display', serif; color: var(--pink-soft); font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .modal-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .modal-block { margin-bottom: 1.1rem; }
+    .modal-block label { display: block; font-size: 0.82rem; color: var(--pink-pastel); font-weight: 600; margin-bottom: 0.45rem; }
+    .modal-actions { display: flex; justify-content: flex-start; margin-top: 1rem; }
+    .reset-link-btn { background: none; border: none; color: var(--text-muted); font-size: 0.82rem; text-decoration: underline; cursor: pointer; font-family: inherit; }
+    .yt-input-row { display: flex; gap: 0.5rem; }
+    .yt-input { flex: 1; padding: 0.55rem 0.9rem; border-radius: 50px; border: 1px solid rgba(255, 158, 210, 0.3); background: rgba(8, 5, 11, 0.75); color: var(--pink-pastel); font-family: inherit; font-size: 0.82rem; outline: none; }
+    .yt-input:focus { border-color: var(--pink-neon); }
+    .yt-add-btn { padding: 0.55rem 1.05rem; border-radius: 50px; border: none; background: var(--pink-neon); color: #ffffff; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+
+    .videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .video-card { background: var(--bg-card); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 158, 210, 0.25); transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+    .video-card:hover { transform: translateY(-6px); border-color: var(--pink-neon); box-shadow: 0 12px 32px rgba(255, 59, 154, 0.22); }
+    .video-frame { width: 100%; aspect-ratio: 16 / 9; background: #0d0712; }
+    .video-frame iframe { width: 100%; height: 100%; border: none; display: block; }
+    .video-info { padding: 1.35rem; }
+    .video-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+    .video-info h3 { color: var(--pink-soft); font-size: 1.25rem; }
+    .song-year { font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 50px; background: rgba(34, 211, 238, 0.14); color: var(--stay-blue); }
+    .video-info p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+    .watch-yt-link { display: inline-block; font-size: 0.82rem; font-weight: 600; color: var(--pink-neon); text-decoration: none; transition: color 0.2s; }
+    .watch-yt-link:hover { color: var(--pink-pastel); text-decoration: underline; }
+
+    .quiz-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 2.2rem; }
+    .tab-btn { padding: 0.7rem 1.2rem; border-radius: 50px; border: 1px solid rgba(255, 158, 210, 0.35); background: rgba(255, 59, 154, 0.08); color: var(--pink-soft); font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: all 0.25s ease; }
+    .tab-btn.active, .tab-btn:hover { background: linear-gradient(135deg, var(--pink-neon), #be185d); color: #ffffff; border-color: transparent; box-shadow: 0 6px 20px var(--pink-glow); }
+    .quiz-box { max-width: 820px; margin: 0 auto; background: var(--bg-card); padding: 2.4rem; border-radius: 24px; border: 1px solid rgba(255, 158, 210, 0.3); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
+    .quiz-meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .pink-label { color: var(--pink-soft); font-weight: 600; font-size: 0.92rem; }
+    .quiz-name-badge { font-size: 0.78rem; color: var(--stay-blue); font-weight: 700; }
+    .progress-bar { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 10px; overflow: hidden; margin-bottom: 1.7rem; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pink-neon), var(--stay-blue)); transition: width 0.4s ease; }
+    .question-text { font-size: 1.24rem; color: var(--pink-pastel); margin-bottom: 1.2rem; }
+    .lyric-quote { background: rgba(255, 59, 154, 0.1); border-left: 4px solid var(--pink-neon); padding: 0.9rem 1.2rem; border-radius: 10px; font-style: italic; color: var(--pink-soft); margin-bottom: 1.3rem; font-size: 1.05rem; }
+    .options-container { display: grid; gap: 0.85rem; margin-bottom: 1.2rem; }
+    .option-btn { width: 100%; text-align: left; padding: 0.95rem 1.25rem; background: rgba(255, 158, 210, 0.05); border: 1px solid rgba(255, 158, 210, 0.22); border-radius: 14px; color: var(--text-white); font-family: inherit; font-size: 0.97rem; cursor: pointer; transition: all 0.25s ease; }
+    .option-btn:hover:not(:disabled) { background: rgba(255, 59, 154, 0.16); border-color: var(--pink-neon); transform: translateX(5px); }
+    .option-btn.correct { background: rgba(34, 197, 94, 0.22); border-color: #4ade80; color: #bbf7d0; }
+    .option-btn.wrong { background: rgba(255, 36, 71, 0.22); border-color: var(--skz-red); color: #fecdd3; }
+    .feedback-text { min-height: 1.5rem; font-size: 0.95rem; margin-bottom: 1.2rem; }
+    .quiz-result { text-align: center; padding: 1.2rem 0; }
+    .score-circle { width: 135px; height: 135px; margin: 0 auto 1.4rem; border-radius: 50%; border: 4px solid var(--pink-neon); display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900; color: var(--pink-soft); background: rgba(255, 59, 154, 0.12); box-shadow: 0 0 30px var(--pink-glow); }
+    .match-badge { display: inline-block; margin: 0.8rem 0 1.2rem; padding: 0.8rem 2.2rem; border-radius: 50px; font-family: 'Playfair Display', serif; font-size: 1.85rem; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, var(--pink-neon), var(--stay-blue)); box-shadow: 0 10px 30px var(--pink-glow); }
+    .quiz-result h3 { font-size: 1.5rem; color: var(--pink-soft); margin-bottom: 0.7rem; }
+    .quiz-result p { color: var(--text-muted); margin-bottom: 1.8rem; }
+
+    .footer { background: #050307; border-top: 1px solid rgba(255, 158, 210, 0.15); padding: 2.5rem 0; text-align: center; }
+    .footer-main { font-weight: 700; color: var(--pink-soft); font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .footer-sub { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 0.8rem; }
+    .back-to-top { color: var(--pink-neon); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+    @keyframes gradientMove { 0% { background-position: 0% center; } 100% { background-position: 300% center; } }
+    @keyframes floatGlow { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(25px, -20px) scale(1.1); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes skzooPopIn { from { opacity: 0; transform: translateY(30px) scale(0.5); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes skzooDance { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-8px) rotate(-3deg); } 75% { transform: translateY(-4px) rotate(3deg); } }
+    @keyframes skzooJump { 0% { transform: scale(1) translateY(0); } 40% { transform: scale(1.18) translateY(-22px) rotate(-6deg); } 70% { transform: scale(1.12) translateY(-10px) rotate(6deg); } 100% { transform: scale(1) translateY(0); } }
+
+    @media (max-width: 1150px) {
+      .members-grid { grid-template-columns: repeat(2, 1fr); }
+      .videos-grid { grid-template-columns: 1fr; }
+      .skzoo-parade { grid-template-columns: repeat(4, 1fr); row-gap: 1rem; }
+    }
+
+    @media (max-width: 768px) {
+      .members-grid { grid-template-columns: 1fr; }
+      .skzoo-item svg { width: 64px; height: 64px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background: rgba(8, 5, 11, 0.97); flex-direction: column; align-items: center; gap: 1.2rem; padding: 1.5rem 0; border-bottom: 1px solid rgba(255, 158, 210, 0.2); display: none; }
+      .nav-links.active { display: flex; }
+      .quiz-box { padding: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#accueil" class="logo">SKZ <span>♡</span> <span class="blue-dot">STAY</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" id="nav-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#membres">Les membres</a>
+        <a href="#chansons">Mes chansons</a>
+        <a href="#quiz">Les 10 Quiz</a>
+      </nav>
+      <button type="button" class="fullscreen-btn" id="fullscreen-btn">⛶ Plein écran</button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <div class="glow glow-pink"></div>
+      <div class="glow glow-red"></div>
+      <div class="glow glow-blue"></div>
+      <div class="hero-content">
+        <span class="badge-pink">✦ YOU MAKE STRAY KIDS STAY ✦</span>
+        <h1 class="hero-title">STRAY KIDS</h1>
+        <p class="hero-cursive">Pink STAY &amp; SKZOO World</p>
+        <div class="skzoo-stage">
+          <p class="skzoo-stage-title">🐾 LES SKZOO TE SOUHAITENT LA BIENVENUE — CLIQUE SUR EUX POUR LES FAIRE SAUTER ! ♡</p>
+          <div class="skzoo-parade" id="skzoo-parade"></div>
+        </div>
+        <p class="hero-subtitle">Découvre les 8 membres en photos, regarde tes clips officiels préférés (I am YOU, Insomnia, RUN IT) et relève nos 10 quiz STAY !</p>
+        <div class="hero-buttons">
+          <a href="#membres" class="btn btn-pink">Voir les 8 membres ♡</a>
+          <a href="#chansons" class="btn btn-outline-pink">Écouter les chansons ▶</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="membres" class="section reveal">
+      <div class="container">
+        <p class="section-tag">✦ COLLECTOR PHOTOCARDS ✦</p>
+        <h2 class="section-title">Les 8 <span>Membres</span></h2>
+        <p class="section-desc">Voici les 8 membres avec leurs plus belles photos officielles libres de droits et leur compagnon SKZOO !</p>
+        <div class="members-grid" id="members-grid"></div>
+      </div>
+    </section>
+
+    <section id="chansons" class="section section-alt reveal">
+      <div class="container">
+        <p class="section-tag">✦ MA PLAYLIST OFFICIELLE ✦</p>
+        <h2 class="section-title">Mes chansons <span>préférées</span></h2>
+        <p class="section-desc">Tes 3 clips officiels YouTube préférés sont déjà prêts à être regardés directement ici !</p>
+        <div class="videos-grid">
+          <article class="video-card">
+            <div class="video-frame"><iframe src="https://www.youtube.com/embed/CNfodZluR-Q" title="Stray Kids - I am YOU (Clip officiel)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+            <div class="video-info">
+              <div class="video-header-row"><h3>1. I am YOU ♡</h3><span class="song-year">2018</span></div>
+              <p>Une chanson remplie d'émotion et d'espoir sur le lien entre les membres et les STAY (<em>I am YOU</em>).</p>
+              <a href="https://www.youtube.com/watch?v=CNfodZluR-Q" target="_blank" rel="noopener" class="watch-yt-link">▶ Ouvrir sur YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame"><iframe src="https://www.youtube.com/embed/N6WYvY5DMlw" title="Stray Kids - Insomnia (Street Ver. officielle)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+            <div class="video-info">
+              <div class="video-header-row"><h3>2. Insomnia ♡</h3><span class="song-year">2018</span></div>
+              <p>Un morceau culte sur les nuits blanches et les pensées qui tournent en boucle (<em>I am WHO</em>).</p>
+              <a href="https://www.youtube.com/watch?v=N6WYvY5DMlw" target="_blank" rel="noopener" class="watch-yt-link">▶ Ouvrir sur YouTube ↗</a>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame"><iframe src="https://www.youtube.com/embed/Q7IFjVUUb_E" title="Stray Kids - RUN IT (Clip officiel)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+            <div class="video-info">
+              <div class="video-header-row"><h3>3. RUN IT ♡</h3><span class="song-year">2026</span></div>
+              <p>Un titre explosif et plein d'énergie qui donne envie de tout foncer (<em>THIS &amp; THAT</em>).</p>
+              <a href="https://www.youtube.com/watch?v=Q7IFjVUUb_E" target="_blank" rel="noopener" class="watch-yt-link">▶ Ouvrir sur YouTube ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section reveal">
+      <div class="container">
+        <p class="section-tag">✦ MÉGA CHALLENGE STAY ✦</p>
+        <h2 class="section-title">Place aux <span>10 Quiz !</span></h2>
+        <p class="section-desc">Choisis parmi les 10 quiz ci-dessous : connaissances, SKZOO, chansons, sous-unités, personnalité et mode expert !</p>
+        <div class="quiz-tabs" id="quiz-tabs"></div>
+        <div class="quiz-box">
+          <div class="quiz-meta-row">
+            <span id="quiz-counter" class="pink-label">Question 1 / 8</span>
+            <span id="quiz-name-badge" class="quiz-name-badge">Quiz 1 : Culture STAY</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="quiz-progress"></div></div>
+          <div id="quiz-play-area">
+            <h3 id="quiz-question" class="question-text"></h3>
+            <div id="quiz-quote" class="lyric-quote hidden"></div>
+            <div id="quiz-options" class="options-container"></div>
+            <p id="quiz-feedback" class="feedback-text"></p>
+            <button id="quiz-next-btn" class="btn btn-pink hidden">Question suivante →</button>
+          </div>
+          <div id="quiz-result-area" class="quiz-result hidden">
+            <div id="quiz-score-circle" class="score-circle"><span id="quiz-score-num">0</span></div>
+            <div id="quiz-match-badge" class="match-badge hidden"></div>
+            <h3 id="quiz-result-title"></h3>
+            <p id="quiz-result-msg"></p>
+            <button id="quiz-restart-btn" class="btn btn-outline-pink">Rejouer ce quiz ↻</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay hidden" id="photo-modal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
+      <h3 id="modal-title">Photo ♡</h3>
+      <p>Tu peux garder la photo actuelle ou la changer par une photo Pinterest (lien ou fichier).</p>
+      <div class="modal-block">
+        <label for="modal-url-input">Coller un lien d'image Pinterest / Web</label>
+        <div class="yt-input-row">
+          <input type="text" class="yt-input" id="modal-url-input" placeholder="https://i.pinimg.com/...">
+          <button type="button" class="yt-add-btn" id="modal-apply-url">Appliquer</button>
+        </div>
+      </div>
+      <div class="modal-block">
+        <label>Ou choisir une image depuis ton appareil</label>
+        <button type="button" class="btn btn-outline-pink" id="modal-file-btn" style="width:100%; padding:0.7rem;">📁 Choisir un fichier image</button>
+        <input type="file" id="modal-file-input" accept="image/*" hidden>
+      </div>
+      <div class="modal-actions"><button type="button" class="reset-link-btn" id="modal-reset-btn">Remettre la photo d'origine</button></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-main">Site de fan, non officiel</p>
+      <p class="footer-sub">Design Rose, Noir, Rouge &amp; Bleu STAY ♡ • Photos Wikimedia Commons (CC BY 3.0 / 4.0 : 티비텐 TV10, K-POPIT 케이팝잇, Marie Claire Korea)</p>
+      <a href="#accueil" class="back-to-top">Retour en haut ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const fullscreenBtn = document.getElementById("fullscreen-btn");
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    });
+    document.addEventListener("fullscreenchange", () => {
+      fullscreenBtn.textContent = document.fullscreenElement ? "✕ Quitter plein écran" : "⛶ Plein écran";
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+    navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => navLinks.classList.remove("active")));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    const skzooList = [
+      { name: "Wolf Chan", body: "#d8dee9", ear: "#94a3b8", cheek: "#ff9ed2", type: "wolf", quote: "Wolf Chan : Salut STAY ! ♡" },
+      { name: "Leebit", body: "#fff5f9", ear: "#ff9ed2", cheek: "#ff80bf", type: "rabbit", quote: "Leebit : Tu danses avec moi ? ✦" },
+      { name: "DWAEKKI", body: "#ffb6d9", ear: "#ff69b4", cheek: "#ff3b9a", type: "pig", quote: "DWAEKKI : 100 % rose & muscle !" },
+      { name: "Jiniret", body: "#ffffff", ear: "#fbcfe8", cheek: "#ff85c0", type: "ferret", quote: "Jiniret : Trop chic en rose ♡" },
+      { name: "HAN QUOKKA", body: "#d9a97c", ear: "#a47148", cheek: "#ff85a2", type: "quokka", quote: "Quokka : Mes joues disent bonjour !" },
+      { name: "BbokAri", body: "#fde047", ear: "#f59e0b", cheek: "#ff7eb6", type: "chick", quote: "BbokAri : Un brownie pour toi ? 🍪" },
+      { name: "PuppyM", body: "#f5ebd6", ear: "#c9ad8d", cheek: "#ff99c8", type: "puppy", quote: "PuppyM : Let's sing together ♪" },
+      { name: "FoxI.Ny", body: "#fdba74", ear: "#ea580c", cheek: "#ff85b3", type: "fox", quote: "FoxI.Ny : Maknae On Top ! ★" }
+    ];
+
+    function createSkzooSVG(s) {
+      let ears = "";
+      let snout = `<ellipse cx="50" cy="63" rx="10" ry="7" fill="#ffffff" opacity="0.85"/><circle cx="50" cy="60" r="3" fill="#2d1b2e"/>`;
+      if (s.type === "wolf" || s.type === "fox") {
+        ears = `<polygon points="20,42 28,12 44,32" fill="${s.body}" stroke="#ff9ed2" stroke-width="2"/><polygon points="80,42 72,12 56,32" fill="${s.body}" stroke="#ff9ed2" stroke-width="2"/><polygon points="25,37 30,19 39,32" fill="${s.ear}"/><polygon points="75,37 70,19 61,32" fill="${s.ear}"/>`;
+      } else if (s.type === "rabbit") {
+        ears = `<ellipse cx="35" cy="22" rx="9" ry="20" fill="${s.body}" stroke="#ff9ed2" stroke-width="2"/><ellipse cx="65" cy="22" rx="9" ry="20" fill="${s.body}" stroke="#ff9ed2" stroke-width="2"/><ellipse cx="35" cy="23" rx="4.5" ry="13" fill="${s.ear}"/><ellipse cx="65" cy="23" rx="4.5" ry="13" fill="${s.ear}"/>`;
+      } else if (s.type === "pig") {
+        ears = `<ellipse cx="34" cy="21" rx="9" ry="18" transform="rotate(-12 34 21)" fill="${s.body}" stroke="#ff3b9a" stroke-width="2"/><ellipse cx="66" cy="21" rx="9" ry="18" transform="rotate(12 66 21)" fill="${s.body}" stroke="#ff3b9a" stroke-width="2"/>`;
+        snout = `<ellipse cx="50" cy="64" rx="11" ry="8" fill="#ff7eb6" stroke="#ff3b9a" stroke-width="1.5"/><circle cx="46" cy="64" r="2" fill="#701a45"/><circle cx="54" cy="64" r="2" fill="#701a45"/>`;
+      } else if (s.type === "ferret" || s.type === "quokka") {
+        ears = `<circle cx="26" cy="36" r="10" fill="${s.body}" stroke="#ff9ed2" stroke-width="2"/><circle cx="74" cy="36" r="10" fill="${s.body}" stroke="#ff9ed2" stroke-width="2"/><circle cx="26" cy="36" r="5" fill="${s.ear}"/><circle cx="74" cy="36" r="5" fill="${s.ear}"/>`;
+      } else if (s.type === "chick") {
+        ears = `<path d="M46,28 Q50,15 55,28 Q58,18 62,29" fill="none" stroke="${s.body}" stroke-width="4" stroke-linecap="round"/>`;
+        snout = `<polygon points="44,61 56,61 50,69" fill="#f97316"/>`;
+      } else if (s.type === "puppy") {
+        ears = `<ellipse cx="21" cy="52" rx="9" ry="18" transform="rotate(18 21 52)" fill="${s.ear}" stroke="#ff9ed2" stroke-width="1.5"/><ellipse cx="79" cy="52" rx="9" ry="18" transform="rotate(-18 79 52)" fill="${s.ear}" stroke="#ff9ed2" stroke-width="1.5"/>`;
+      }
+      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${ears}<circle cx="50" cy="58" r="29" fill="${s.body}" stroke="#ff9ed2" stroke-width="2.2"/><ellipse cx="32" cy="63" rx="6" ry="3.8" fill="${s.cheek}" opacity="0.75"/><ellipse cx="68" cy="63" rx="6" ry="3.8" fill="${s.cheek}" opacity="0.75"/><circle cx="38" cy="52" r="4.2" fill="#1e1024"/><circle cx="62" cy="52" r="4.2" fill="#1e1024"/><circle cx="36.5" cy="50.5" r="1.4" fill="#ffffff"/><circle cx="60.5" cy="50.5" r="1.4" fill="#ffffff"/>${snout}<path d="M44,69 Q50,74 56,69" fill="none" stroke="#2d1b2e" stroke-width="2" stroke-linecap="round"/></svg>`;
+    }
+
+    const skzooParade = document.getElementById("skzoo-parade");
+    skzooList.forEach((s) => {
+      const div = document.createElement("div");
+      div.className = "skzoo-item";
+      div.innerHTML = `${createSkzooSVG(s)}<span class="skzoo-name">${s.name}</span>`;
+      div.addEventListener("click", () => {
+        div.classList.remove("jump");
+        void div.offsetWidth;
+        div.classList.add("jump");
+        document.querySelectorAll(".skzoo-bubble").forEach((b) => b.remove());
+        const bubble = document.createElement("div");
+        bubble.className = "skzoo-bubble";
+        bubble.textContent = s.quote;
+        div.appendChild(bubble);
+        setTimeout(() => bubble.remove(), 2200);
+      });
+      skzooParade.appendChild(div);
+    });
+
+    const membersData = [
+      { id: "bangchan", name: "Bang Chan", skzoo: "🐺 Wolf Chan", unit: "3RACHA", role: "Leader • Producteur • Chanteur • Rappeur", bio: "Le leader au cœur en or qui a réuni les membres et produit la majorité des hits.", photoUrl: "https://upload.wikimedia.org/wikipedia/commons/5/59/Stray_Kids_Bang_Chan_W_Korea_October_2024.jpg", fallbackUrl: "https://upload.wikimedia.org/wikipedia/commons/2/26/20240503_Bang_Chan_of_Stray_Kids.png" },
+      { id: "leeknow", name: "Lee Know", skzoo: "🐰 Leebit", unit: "Dance Racha", role: "Danseur principal • Chanteur • Rappeur", bio: "Précision légendaire en danse, regard magnétique et papa poule de 3 adorables chats.", photoUrl: "https://upload.wikimedia.org/wikipedia/commons/7/7c/Lee_Know_at_the_Gucci_Edit_Room_event%2C_July_30%2C_2026_%281%29.png", fallbackUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a7/20240503_Lee_Know_of_Stray_Kids.png" },
+      { id: "changbin", name: "Changbin", skzoo: "🐷🐰 DWAEKKI", unit: "3RACHA", role: "Rappeur principal • Producteur", bio: "Un rap ultra-rapide et puissant qui retourne les scènes, doublé d'une grande tendresse.", photoUrl: "https://upload.wikimedia.org/wikipedia/commons/d/d9/Changbin_of_Stray_Kids_at_the_40th_Golden_Disc_Awards%2C_January_10%2C_2026_%281%29.png", fallbackUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f5/Stray_Kids_Changbin.jpg" },
+      { id: "hyunjin", name: "Hyunjin", skzoo: "🤍 Jiniret", unit: "Dance Racha", role: "Danseur principal • Rappeur • Chanteur", bio: "Charisme artistique absolu, danse fluide et grande passion pour la peinture.", photoUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Stray_Kids_Hyunjin.jpg", fallbackUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ee/20240503_Hyunjin_of_Stray_Kids.png" },
+      { id: "han", name: "Han", skzoo: "🐿️ HAN QUOKKA", unit: "3RACHA", role: "Rappeur • Chanteur • Producteur", bio: "Artiste complet capable de rapper à toute vitesse et d'atteindre des notes très aiguës.", photoUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f7/Han_of_Stray_Kids_at_the_40th_Golden_Disc_Awards%2C_January_10%2C_2026_%281%29.png", fallbackUrl: "https://upload.wikimedia.org/wikipedia/commons/5/53/20240503_Han_of_Stray_Kids.png" },
+      { id: "felix", name: "Felix", skzoo: "🐥 BbokAri", unit: "Dance Racha", role: "Danseur • Rappeur • Chanteur", bio: "Rayon de soleil australien à la voix grave iconique, célèbre pour ses brownies !", photoUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bd/Stray_Kids%27_Felix_at_the_Happiz_brand_launch%2C_13_April_2026_%281%29.png", fallbackUrl: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Felix%28Stray_kids%29_221018.jpg" },
+      { id: "seungmin", name: "Seungmin", skzoo: "🐶 PuppyM", unit: "Vocal Racha", role: "Chanteur principal", bio: "La voix douce, cristalline et émouvante qui illumine chaque refrain du groupe.", photoUrl: "https://upload.wikimedia.org/wikipedia/commons/d/de/Stray_Kids_Seungmin_Chanel_April_2024.jpg", fallbackUrl: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Seungmin_of_Stray_Kids%2C_March_20%2C_2025.png" },
+      { id: "in", name: "I.N", skzoo: "🦊 FoxI.Ny", unit: "Vocal Racha", role: "Chanteur • Maknae (le plus jeune)", bio: "Le benjamin irrésistible au sourire radieux et à la voix unique.", photoUrl: "https://upload.wikimedia.org/wikipedia/commons/9/94/23052024_I.N_DAMIANI_of_Stray_Kids.png", fallbackUrl: "https://upload.wikimedia.org/wikipedia/commons/1/16/20240503_I.N_of_Stray_Kids.png" }
+    ];
+
+    function setCardImage(member, src, fallbackSrc) {
+      const frame = document.getElementById(`frame-${member.id}`);
+      const oldImg = frame.querySelector("img");
+      if (oldImg) oldImg.remove();
+      const img = document.createElement("img");
+      img.referrerPolicy = "no-referrer";
+      img.alt = member.name;
+      img.src = src;
+      img.addEventListener("error", () => { if (fallbackSrc && img.src !== fallbackSrc) img.src = fallbackSrc; });
+      frame.prepend(img);
+    }
+
+    const membersGrid = document.getElementById("members-grid");
+    membersData.forEach((m) => {
+      const card = document.createElement("article");
+      card.className = "photocard";
+      let customImg = null;
+      try { customImg = localStorage.getItem("skz_photo_" + m.id); } catch (e) {}
+      card.innerHTML = `
+        <div class="photocard-frame" id="frame-${m.id}">
+          <span class="skzoo-corner-badge">${m.skzoo}</span>
+          <button type="button" class="upload-photo-btn" onclick="openPhotoModal('${m.id}')">📷 Changer photo</button>
+        </div>
+        <div class="photocard-info">
+          <div class="card-top-row"><h3>${m.name}</h3><span class="unit-pill">${m.unit}</span></div>
+          <p class="member-role">${m.role}</p>
+          <p class="member-bio">${m.bio}</p>
+        </div>
+      `;
+      membersGrid.appendChild(card);
+      setCardImage(m, customImg || m.photoUrl, m.fallbackUrl);
+    });
+
+    const photoModal = document.getElementById("photo-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalUrlInput = document.getElementById("modal-url-input");
+    const modalFileInput = document.getElementById("modal-file-input");
+    let activeMemberId = null;
+
+    function openPhotoModal(memberId) {
+      activeMemberId = memberId;
+      const m = membersData.find((x) => x.id === memberId);
+      modalTitle.textContent = `Photo de ${m.name} ♡`;
+      modalUrlInput.value = "";
+      photoModal.classList.remove("hidden");
+    }
+    function closePhotoModal() { photoModal.classList.add("hidden"); activeMemberId = null; }
+
+    document.getElementById("modal-close").addEventListener("click", closePhotoModal);
+    photoModal.addEventListener("click", (e) => { if (e.target === photoModal) closePhotoModal(); });
+
+    document.getElementById("modal-apply-url").addEventListener("click", () => {
+      const url = modalUrlInput.value.trim();
+      if (!url.startsWith("http")) { alert("Colle un lien commençant par https:// !"); return; }
+      const m = membersData.find((x) => x.id === activeMemberId);
+      setCardImage(m, url, m.photoUrl);
+      try { localStorage.setItem("skz_photo_" + m.id, url); } catch (e) {}
+      closePhotoModal();
+    });
+
+    document.getElementById("modal-file-btn").addEventListener("click", () => modalFileInput.click());
+    modalFileInput.addEventListener("change", (ev) => {
+      const file = ev.target.files[0];
+      if (!file || !activeMemberId) return;
+      const m = membersData.find((x) => x.id === activeMemberId);
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setCardImage(m, e.target.result, m.photoUrl);
+        try { localStorage.setItem("skz_photo_" + m.id, e.target.result); } catch (err) {}
+        closePhotoModal();
+      };
+      reader.readAsDataURL(file);
+      modalFileInput.value = "";
+    });
+
+    document.getElementById("modal-reset-btn").addEventListener("click", () => {
+      if (!activeMemberId) return;
+      const m = membersData.find((x) => x.id === activeMemberId);
+      try { localStorage.removeItem("skz_photo_" + m.id); } catch (e) {}
+      setCardImage(m, m.photoUrl, m.fallbackUrl);
+      closePhotoModal();
+    });
+
+    const allQuizzes = [
+      { tabLabel: "1. Culture STAY (8 Q)", title: "Quiz 1 : Culture STAY", mode: "trivia", questions: [
+        { prompt: "Comment s'appelle le groupe de fans officiel de Stray Kids ?", options: ["ARMY", "STAY", "BLINK", "ONCE"], correct: 1, exp: "« You make Stray Kids STAY » ♡" },
+        { prompt: "En quelle année Stray Kids a-t-il officiellement débuté avec 'District 9' ?", options: ["2016", "2018", "2020", "2021"], correct: 1, exp: "Le 25 mars 2018 !" },
+        { prompt: "Qui est le leader de Stray Kids ?", options: ["Hyunjin", "Lee Know", "Bang Chan", "Felix"], correct: 2, exp: "Bang Chan, le meilleur leader !" },
+        { prompt: "Combien de membres composent le groupe ?", options: ["6", "7", "8", "9"], correct: 2, exp: "8 membres : Bang Chan, Lee Know, Changbin, Hyunjin, Han, Felix, Seungmin et I.N." },
+        { prompt: "Sur quel mini-album de 2018 trouve-t-on 'Insomnia' ?", options: ["I am WHO", "NOEASY", "ODDINARY", "5-STAR"], correct: 0, exp: "I am WHO, sorti en août 2018 !" },
+        { prompt: "Qui compose le trio '3RACHA' ?", options: ["Lee Know, Hyunjin et Felix", "Bang Chan, Changbin et Han", "Seungmin, I.N et Felix", "Bang Chan, Seungmin et I.N"], correct: 1, exp: "Bang Chan, Changbin et Han !" },
+        { prompt: "Quelle chanson dit « Cooking like a chef, I'm a 5-star Michelin » ?", options: ["God's Menu", "I am YOU", "Thunderous", "RUN IT"], correct: 0, exp: "Le cultissime God's Menu !" },
+        { prompt: "Qui est le maknae (le plus jeune membre) du groupe ?", options: ["Han", "Felix", "Seungmin", "I.N"], correct: 3, exp: "I.N, notre Maknae On Top !" }
+      ]},
+      { tabLabel: "2. Quel membre es-tu ? ♡", title: "Quiz 2 : Quel membre es-tu ?", mode: "personality", questions: [
+        { prompt: "Ton activité idéale un dimanche ?", options: [ { text: "Cuisiner des gâteaux avec une playlist douce", res: "Felix ♡" }, { text: "Dessiner, peindre ou regarder un beau film", res: "Hyunjin ♡" }, { text: "Avancer sur mes projets créatifs tard le soir", res: "Bang Chan ♡" }, { text: "Me reposer avec des chats ou une série drôle", res: "Lee Know ♡" } ]},
+        { prompt: "Dans ton groupe d'ami(e)s, tu es...", options: [ { text: "Celle/celui qui protège et aide tout le monde", res: "Bang Chan ♡" }, { text: "Celle/celui qui fait rire tout le monde", res: "Han ♡" }, { text: "La personne calme, douce et fiable", res: "Seungmin ♡" }, { text: "L'énergie pure qui motive toute l'équipe", res: "Changbin ♡" } ]},
+        { prompt: "Ton style vestimentaire ?", options: [ { text: "Chic, artistique et élégant", res: "Hyunjin ♡" }, { text: "Mignon et super stylé", res: "I.N ♡" }, { text: "Lumineux et chaleureux", res: "Felix ♡" }, { text: "Streetwear sombre avec du caractère", res: "Changbin ♡" } ]},
+        { prompt: "Sur scène avec Stray Kids, tu voudrais...", options: [ { text: "Chanter les refrains pleins d'émotion d'I am YOU", res: "Seungmin ♡" }, { text: "Enchaîner un rap ultra-rapide sur RUN IT", res: "Han ♡" }, { text: "Réaliser une chorégraphie au millimètre", res: "Lee Know ♡" }, { text: "Faire sourire la salle avec ta bonne humeur", res: "I.N ♡" } ]}
+      ], results: {
+        "Bang Chan ♡": { title: "Le pilier bienveillant !", desc: "Tu as un cœur immense et tes amis peuvent toujours compter sur toi." },
+        "Lee Know ♡": { title: "Mystérieux(se) et talentueux(se) !", desc: "Tu impressionnes par ta précision et caches une tendresse infinie." },
+        "Changbin ♡": { title: "Énergie pure & grand cœur !", desc: "Tu mets le feu à l'ambiance et donnes toujours le maximum." },
+        "Hyunjin ♡": { title: "L'âme d'artiste sensible !", desc: "Tu adores l'esthétique, le rose, l'art et tu vis tes passions à fond." },
+        "Han ♡": { title: "Créatif(ve) et plein(e) d'humour !", desc: "Tu as mille idées par minute et un humour irrésistible." },
+        "Felix ♡": { title: "Un vrai rayon de soleil !", desc: "Ta gentillesse illumine la journée de tout le monde autour de toi." },
+        "Seungmin ♡": { title: "Douceur et persévérance !", desc: "Tu es fiable, passionné(e) et toujours plein(e) d'élégance." },
+        "I.N ♡": { title: "Fraîcheur et sourire contagieux !", desc: "Ton énergie positive fait fondre le cœur de tous ceux qui te rencontrent." }
+      }},
+      { tabLabel: "3. Devine la chanson 🎵", title: "Quiz 3 : Devine la chanson", mode: "trivia", questions: [
+        { prompt: "À quelle chanson appartiennent ces paroles ?", quote: "« I see me in you... I found you, I found me in you »", options: ["I am YOU", "My Pace", "Levanter", "Mixtape : OH"], correct: 0, exp: "Le refrain mythique d'I am YOU (2018) !" },
+        { prompt: "À quelle chanson appartiennent ces paroles ?", quote: "« I can't sleep... so tell me » (à propos des nuits blanches)", options: ["Silent Cry", "Insomnia", "Voices", "3rd Eye"], correct: 1, exp: "C'est Insomnia !" },
+        { prompt: "À quelle chanson appartiennent ces paroles ?", quote: "« Ain't no limit, never running out... Run it everywhere all around the world »", options: ["MIROH", "Social Path", "RUN IT", "LALALALA"], correct: 2, exp: "Le morceau explosif RUN IT !" },
+        { prompt: "À quelle chanson appartiennent ces paroles ?", quote: "« Cooking like a chef, I'm a 5-star Michelin »", options: ["Back Door", "God's Menu", "DOMINO", "S-Class"], correct: 1, exp: "God's Menu, bien sûr !" },
+        { prompt: "À quelle chanson appartiennent ces paroles ?", quote: "« Maniac, 나사 빠진 것처럼 미쳐 » (comme une vis desserrée)", options: ["MANIAC", "CASE 143", "VENOM", "CHARMER"], correct: 0, exp: "MANIAC de l'album ODDINARY !" },
+        { prompt: "Quelle chanson mélange rap puissant et tambours traditionnels coréens ?", quote: "« 소리꾼 (Sorikkun) »", options: ["District 9", "Thunderous", "Chk Chk Boom", "MEGAVERSE"], correct: 1, exp: "Thunderous !" }
+      ]},
+      { tabLabel: "4. Vrai ou Faux ? ⚡", title: "Quiz 4 : Vrai ou Faux", mode: "trivia", questions: [
+        { prompt: "Bang Chan et Felix ont tous les deux grandi en Australie.", options: ["VRAI ✓", "FAUX ✕"], correct: 0, exp: "Vrai ! Tous les deux viennent de Sydney." },
+        { prompt: "Le lightstick officiel de Stray Kids s'appelle le 'Nachimbong'.", options: ["VRAI ✓", "FAUX ✕"], correct: 0, exp: "Vrai ! Inspiré du mot coréen pour boussole." },
+        { prompt: "I.N est le membre le plus âgé de Stray Kids.", options: ["VRAI ✓", "FAUX ✕"], correct: 1, exp: "Faux ! C'est le maknae (le plus jeune). Le plus âgé est Bang Chan." },
+        { prompt: "Les 3 sous-unités sont 3RACHA, Dance Racha et Vocal Racha.", options: ["VRAI ✓", "FAUX ✕"], correct: 0, exp: "Vrai !" },
+        { prompt: "Felix est célèbre pour avoir une voix très aiguë et fluette.", options: ["VRAI ✓", "FAUX ✕"], correct: 1, exp: "Faux ! Il est célèbre pour sa voix ultra grave !" },
+        { prompt: "Le groupe a fait ses débuts officiels en 2018.", options: ["VRAI ✓", "FAUX ✕"], correct: 0, exp: "Vrai ! Le 25 mars 2018." }
+      ]},
+      { tabLabel: "5. Les SKZOO 🐾", title: "Quiz 5 : Spécial SKZOO", mode: "trivia", questions: [
+        { prompt: "Quel membre est représenté par le petit loup 'Wolf Chan' ?", options: ["Lee Know", "Bang Chan", "Changbin", "Han"], correct: 1, exp: "Wolf + Bang Chan = Wolf Chan 🐺" },
+        { prompt: "Quel animal tout rose est 'DWAEKKI' (la mascotte de Changbin) ?", options: ["Un chat-lion", "Un cochon-lapin", "Un renard-chien", "Un ours-poussin"], correct: 1, exp: "Dwaeji (cochon) + Tokki (lapin) = DWAEKKI 🐷🐰" },
+        { prompt: "Qui est représenté par l'adorable poussin jaune 'BbokAri' ?", options: ["Felix", "Seungmin", "I.N", "Hyunjin"], correct: 0, exp: "C'est notre rayon de soleil Felix 🐥" },
+        { prompt: "Quel membre correspond au furet blanc élégant 'Jiniret' ?", options: ["Han", "Lee Know", "Hyunjin", "Bang Chan"], correct: 2, exp: "Hyunjin (Jinnie + ferret = Jiniret) 🤍" },
+        { prompt: "Qui est 'Leebit', le petit lapin malicieux ?", options: ["Seungmin", "Lee Know", "I.N", "Changbin"], correct: 1, exp: "Lee Know + rabbit = Leebit 🐰" },
+        { prompt: "Quel membre a pour SKZOO le quokka aux joues rondes 'HAN QUOKKA' ?", options: ["Han", "Felix", "Bang Chan", "Seungmin"], correct: 0, exp: "Han Jisung et ses joues trop mignonnes 🐿️" },
+        { prompt: "Qui est représenté par le chiot 'PuppyM' ?", options: ["I.N", "Changbin", "Seungmin", "Hyunjin"], correct: 2, exp: "Seungmin, notre adorable PuppyM 🐶" },
+        { prompt: "Quel SKZOO représente I.N ?", options: ["FoxI.Ny (le petit renard)", "Wolf Chan", "BbokAri", "Leebit"], correct: 0, exp: "FoxI.Ny le fennec/renard souriant 🦊" }
+      ]},
+      { tabLabel: "6. Sous-unités 🎙️", title: "Quiz 6 : Sous-unités & Duos", mode: "trivia", questions: [
+        { prompt: "Dans quelle sous-unité trouve-t-on Lee Know, Hyunjin et Felix ?", options: ["3RACHA", "Dance Racha", "Vocal Racha", "Rap Racha"], correct: 1, exp: "C'est la Dance Racha !" },
+        { prompt: "Qui compose la 'Vocal Racha' ?", options: ["Seungmin et I.N", "Bang Chan et Han", "Felix et Hyunjin", "Changbin et Lee Know"], correct: 0, exp: "Les magnifiques voix de Seungmin et I.N !" },
+        { prompt: "Quelle chanson sensuelle de MAXIDENT est chantée par Lee Know, Hyunjin et Felix ?", options: ["Can't Stop", "TASTE", "3RACHA", "CHILL"], correct: 1, exp: "C'est TASTE !" },
+        { prompt: "Qui chante le duo super doux 'Can't Stop' sur l'album MAXIDENT ?", options: ["Bang Chan & Hyunjin", "Changbin & Han", "Seungmin & I.N", "Felix & Lee Know"], correct: 2, exp: "Seungmin & I.N (Vocal Racha) !" },
+        { prompt: "Qui chante le célèbre duo 'Red Lights' (album NOEASY) ?", options: ["Bang Chan & Hyunjin", "Han & Felix", "Lee Know & Changbin", "Seungmin & Bang Chan"], correct: 0, exp: "Bang Chan & Hyunjin !" },
+        { prompt: "Quel rôle principal a le trio 3RACHA (Bang Chan, Changbin, Han) ?", options: ["Coiffure et tenues", "Écriture et production musicale", "Photographie", "Décors de scène"], correct: 1, exp: "Ils écrivent et produisent les chansons du groupe !" }
+      ]},
+      { tabLabel: "7. Albums & Années 💿", title: "Quiz 7 : Albums & Années", mode: "trivia", questions: [
+        { prompt: "En quelle année est sorti le mini-album 'I am YOU' ?", options: ["2017", "2018", "2020", "2022"], correct: 1, exp: "En octobre 2018, la même année que leurs débuts !" },
+        { prompt: "Sur quel album de 2020 trouve-t-on le hit 'God's Menu' ?", options: ["GO LIVE", "NOEASY", "ATE", "MAXIDENT"], correct: 0, exp: "GO LIVE (juin 2020), leur tout premier album studio !" },
+        { prompt: "Quel album de 2021 contient le titre 'Thunderous' ?", options: ["I am NOT", "NOEASY", "5-STAR", "KARMA"], correct: 1, exp: "NOEASY (2021), premier album million-seller !" },
+        { prompt: "En quelle année Stray Kids a-t-il sorti 'MANIAC' (album ODDINARY) ?", options: ["2019", "2020", "2022", "2024"], correct: 2, exp: "En 2022 ! Il leur a offert leur premier n°1 au Billboard 200." },
+        { prompt: "De quel album de 2023 est extrait le titre 'S-Class' ?", options: ["5-STAR", "I am WHO", "CIRCUS", "Clé 1 : MIROH"], correct: 0, exp: "5-STAR (2023) !" },
+        { prompt: "En quelle année est sorti le mini-album 'ATE' (avec 'Chk Chk Boom') ?", options: ["2021", "2022", "2024", "2026"], correct: 2, exp: "En juillet 2024 !" }
+      ]},
+      { tabLabel: "8. Anecdotes 🌟", title: "Quiz 8 : Surnoms & Anecdotes", mode: "trivia", questions: [
+        { prompt: "Comment s'appellent les 3 célèbres chats adoptés par Lee Know ?", options: ["Mimi, Loulou et Bibi", "Soonie, Doongie et Dori", "Max, Leo et Toby", "Chan, Bin et Han"], correct: 1, exp: "Soonie, Doongie et Dori (SoonDoongDori) !" },
+        { prompt: "Quels membres forment la 'Aussie Line' (qui viennent d'Australie) ?", options: ["Hyunjin et I.N", "Bang Chan et Felix", "Changbin et Han", "Lee Know et Seungmin"], correct: 1, exp: "Bang Chan et Felix de Sydney !" },
+        { prompt: "Quel gâteau Felix adore-t-il préparer pour offrir aux membres et au staff ?", options: ["Des macarons", "Des brownies", "Des millefeuilles", "Des tiramisus"], correct: 1, exp: "Les légendaires brownies de Felix !" },
+        { prompt: "Quelle est la grande passion artistique de Hyunjin en dehors de la danse ?", options: ["La sculpture sur glace", "Le dessin et la peinture", "L'horlogerie", "La poterie"], correct: 1, exp: "Il réalise de magnifiques tableaux et dessins !" },
+        { prompt: "De quel sport Seungmin est-il un immense fan depuis tout petit ?", options: ["Le baseball", "Le ski alpin", "Le rugby", "La natation"], correct: 0, exp: "Le baseball !" },
+        { prompt: "Quel surnom donne-t-on souvent à I.N grâce à sa chanson solo ?", options: ["Leader On Top", "Maknae On Top", "Dancer On Top", "Chef On Top"], correct: 1, exp: "Maknae On Top !" }
+      ]},
+      { tabLabel: "9. Chanson selon ton mood 💖", title: "Quiz 9 : Quelle chanson pour ton humeur ?", mode: "personality", questions: [
+        { prompt: "Comment te sens-tu aujourd'hui ?", options: [ { text: "Émue, douce et nostalgique", res: "I am YOU ♡" }, { text: "Pleine de pensées tard le soir", res: "Insomnia ♡" }, { text: "Super motivée, prête à tout casser !", res: "RUN IT ♡" }, { text: "Envie de danser et faire la fête", res: "God's Menu ♡" } ]},
+        { prompt: "Quelle couleur te parle le plus aujourd'hui ?", options: [ { text: "Rose pastel doux", res: "I am YOU ♡" }, { text: "Noir étoilé & bleu nuit", res: "Insomnia ♡" }, { text: "Rose néon & rouge feu", res: "RUN IT ♡" }, { text: "Or brillant & rouge", res: "God's Menu ♡" } ]},
+        { prompt: "Où aimerais-tu écouter cette chanson ?", options: [ { text: "En regardant le coucher du soleil", res: "I am YOU ♡" }, { text: "Sous ma couette avec un casque", res: "Insomnia ♡" }, { text: "En marchant vite ou en faisant du sport", res: "RUN IT ♡" }, { text: "En concert au premier rang !", res: "God's Menu ♡" } ]}
+      ], results: {
+        "I am YOU ♡": { title: "Douceur & Connexion !", desc: "Ta chanson du jour est I am YOU : mets tes écouteurs et profite de cette belle émotion." },
+        "Insomnia ♡": { title: "Vibe Nocturne & Rêveuse !", desc: "Ta chanson du jour est Insomnia : parfaite pour accompagner tes pensées sous les étoiles." },
+        "RUN IT ♡": { title: "100 % Énergie & Confiance !", desc: "Ta chanson du jour est RUN IT : monte le son à fond, rien ne peut t'arrêter aujourd'hui !" },
+        "God's Menu ♡": { title: "Mode Diva / Chef 5 Étoiles !", desc: "Ta chanson du jour est God's Menu : impossible de ne pas danser sur ce classique !" }
+      }},
+      { tabLabel: "10. Expert Ultime 🏆", title: "Quiz 10 : Mode Expert Ultime", mode: "trivia", questions: [
+        { prompt: "Quelle chanson pré-début est sortie en 2017 avant le premier album officiel ?", options: ["Hellevator", "MANIAC", "S-Class", "CASE 143"], correct: 0, exp: "Hellevator (2017), qui a lancé leur incroyable histoire !" },
+        { prompt: "À quelle date exacte le nom des fans 'STAY' a-t-il été annoncé ?", options: ["1er août 2018", "14 février 2020", "25 décembre 2019", "1er janvier 2022"], correct: 0, exp: "Le 1er août 2018 (le 'STAY Day') !" },
+        { prompt: "Quelle ville d'Australie Bang Chan et Felix ont-ils en commun ?", options: ["Perth", "Sydney", "Darwin", "Adélaïde"], correct: 1, exp: "Sydney !" },
+        { prompt: "Quel objet symbolique se trouve au centre du lightstick Nachimbong ?", options: ["Une couronne", "Une boussole qui tourne", "Un micro rose", "Une lune"], correct: 1, exp: "Une boussole pour guider les Stray Kids et les STAY !" },
+        { prompt: "Dans l'acronyme 'SKZOO', que signifie le 'SKZ' ?", options: ["Sky Zone", "Stray Kids", "Seoul Kings", "Starlight Kids"], correct: 1, exp: "SKZ (Stray Kids) + ZOO !" },
+        { prompt: "Quel membre porte le vrai prénom 'Lee Min-ho' ?", options: ["Bang Chan", "Lee Know", "Han", "Seungmin"], correct: 1, exp: "Lee Min-ho est le vrai nom de Lee Know !" }
+      ]}
+    ];
+
+    const quizTabsEl = document.getElementById("quiz-tabs");
+    let currentQuizIdx = 0;
+    let qIndex = 0;
+    let qScore = 0;
+    let pScores = {};
+
+    allQuizzes.forEach((quiz, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "tab-btn" + (idx === 0 ? " active" : "");
+      btn.textContent = quiz.tabLabel;
+      btn.addEventListener("click", () => selectQuiz(idx));
+      quizTabsEl.appendChild(btn);
+    });
+
+    function selectQuiz(idx) {
+      currentQuizIdx = idx;
+      qIndex = 0;
+      qScore = 0;
+      pScores = {};
+      quizTabsEl.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      document.getElementById("quiz-name-badge").textContent = allQuizzes[idx].title;
+      document.getElementById("quiz-result-area").classList.add("hidden");
+      document.getElementById("quiz-play-area").classList.remove("hidden");
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const quiz = allQuizzes[currentQuizIdx];
+      const q = quiz.questions[qIndex];
+      const total = quiz.questions.length;
+      document.getElementById("quiz-counter").textContent = `Question ${qIndex + 1} / ${total}`;
+      document.getElementById("quiz-progress").style.width = `${(qIndex / total) * 100}%`;
+      document.getElementById("quiz-question").textContent = q.prompt;
+      const quoteEl = document.getElementById("quiz-quote");
+      if (q.quote) { quoteEl.textContent = q.quote; quoteEl.classList.remove("hidden"); } else { quoteEl.classList.add("hidden"); }
+      const feedbackEl = document.getElementById("quiz-feedback");
+      feedbackEl.textContent = "";
+      const nextBtn = document.getElementById("quiz-next-btn");
+      nextBtn.classList.add("hidden");
+      const optsEl = document.getElementById("quiz-options");
+      optsEl.innerHTML = "";
+      if (quiz.mode === "trivia") {
+        q.options.forEach((optText, i) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            optsEl.querySelectorAll(".option-btn").forEach((b) => (b.disabled = true));
+            if (i === q.correct) {
+              btn.classList.add("correct");
+              qScore++;
+              feedbackEl.textContent = "💖 " + q.exp;
+              feedbackEl.style.color = "#86efac";
+            } else {
+              btn.classList.add("wrong");
+              optsEl.querySelectorAll(".option-btn")[q.correct].classList.add("correct");
+              feedbackEl.textContent = "💔 Oups ! " + q.exp;
+              feedbackEl.style.color = "#fda4af";
+            }
+            nextBtn.textContent = qIndex === total - 1 ? "Voir mon score ♡" : "Question suivante →";
+            nextBtn.classList.remove("hidden");
+          });
+          optsEl.appendChild(btn);
+        });
+      } else {
+        q.options.forEach((optObj) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = optObj.text;
+          btn.addEventListener("click", () => {
+            pScores[optObj.res] = (pScores[optObj.res] || 0) + 1;
+            qIndex++;
+            if (qIndex < total) renderCurrentQuestion();
+            else showQuizResult();
+          });
+          optsEl.appendChild(btn);
+        });
+      }
+    }
+
+    document.getElementById("quiz-next-btn").addEventListener("click", () => {
+      const total = allQuizzes[currentQuizIdx].questions.length;
+      qIndex++;
+      if (qIndex < total) renderCurrentQuestion();
+      else showQuizResult();
+    });
+
+    function showQuizResult() {
+      const quiz = allQuizzes[currentQuizIdx];
+      const total = quiz.questions.length;
+      document.getElementById("quiz-progress").style.width = "100%";
+      document.getElementById("quiz-play-area").classList.add("hidden");
+      document.getElementById("quiz-result-area").classList.remove("hidden");
+      const scoreCircle = document.getElementById("quiz-score-circle");
+      const matchBadge = document.getElementById("quiz-match-badge");
+      const resTitle = document.getElementById("quiz-result-title");
+      const resMsg = document.getElementById("quiz-result-msg");
+      if (quiz.mode === "trivia") {
+        scoreCircle.classList.remove("hidden");
+        matchBadge.classList.add("hidden");
+        document.getElementById("quiz-score-num").textContent = `${qScore}/${total}`;
+        const ratio = qScore / total;
+        if (ratio === 1) { resTitle.textContent = "Score Parfait ! Couronne de STAY 👑"; resMsg.textContent = "Incroyable ! Tu as tout bon, même les SKZOO te font une standing ovation !"; }
+        else if (ratio >= 0.7) { resTitle.textContent = "Trop fort(e) ! ✨"; resMsg.textContent = "Tu connais Stray Kids sur le bout des doigts, bravo !"; }
+        else if (ratio >= 0.4) { resTitle.textContent = "Pas mal du tout ! 🌸"; resMsg.textContent = "Tu es sur la bonne voie ! Réécoute I am YOU, Insomnia et RUN IT pour devenir imbattable."; }
+        else { resTitle.textContent = "Oups, petit piège ! 😅"; resMsg.textContent = "Pas grave ! Réessaie ce quiz ou teste les autres quiz juste au-dessus !"; }
+      } else {
+        scoreCircle.classList.add("hidden");
+        matchBadge.classList.remove("hidden");
+        let best = Object.keys(quiz.results)[0];
+        let max = 0;
+        for (const [k, v] of Object.entries(pScores)) { if (v > max) { max = v; best = k; } }
+        matchBadge.textContent = best;
+        resTitle.textContent = quiz.results[best].title;
+        resMsg.textContent = quiz.results[best].desc;
+      }
+    }
+
+    document.getElementById("quiz-restart-btn").addEventListener("click", () => { selectQuiz(currentQuizIdx); });
+
+    selectQuiz(0);
+  </script>
+</body>
+</html>
